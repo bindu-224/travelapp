@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Trip</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .header {
+            background-color: lightskyblue;
+            color: black;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+        .logo img {
+            width: 300px;
+        }
+        .header img {
+            height: 50px;
+            margin-right: 15px;
+        }
+        .header h1 {
+            margin: 0 auto;
+        }
+        .navbar {
+            display: flex;
+            justify-content: center;
+            background-color: lightskyblue;
+            padding: 10px;
+        }
+        .navbar a {
+            color: black;
+            padding: 14px 20px;
+            text-decoration: none;
+            font-size: 18px;
+        }
+        .navbar a:hover {
+            background-color:#005bb5;
+        }
+        
+
+    
+
+
+        .home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-flow: column;
+            position: relative;
+            z-index: 0;
+            
+            /* Background Image Settings */
+            background-image: url('/static/images/p1.jpg');
+            /* Make sure the path is correct */
+            background-size: cover;  /* Ensures the image covers the entire section */
+            background-position: center;  /* Centers the image */
+            background-repeat: no-repeat; /* Prevents the image from repeating */
+        }
+
+        .home .content {
+            text-align: center;
+            color: white;
+        }
+
+        .home .content h3 {
+            font-size: 4.5rem;
+            color: black;
+            text-transform: uppercase;
+            text-shadow: 0 .3rem .5rem rgba(0,0,0,.5);
+        }
+
+        .home .content p {
+            font-size: 2.5rem;
+            color:black;
+            padding: .5rem 0;
+        }
+        .logo{
+            height: 50px;
+            width: 50px;
+        }
+        
+        .logo img {
+            height: 80px;  /* Adjust as needed */
+            width: 80px;   /* Adjust as needed */
+            object-fit: contain; /* Keeps the aspect ratio */
+        }
+        
+    </style>
+    
+</head>
+<body>
+    <header class="header">
+        <a href="#" class="logo">
+            <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Travel Logo" ></a>
+        <h1>Discover New Places With Us</h1>
+    </header>
+    <nav class="navbar">
+        <a href="#">HOME</a>
+        <a href="{{ url_for('about') }}">ABOUT</a>
+        <a href="{{ url_for('services') }}">SERVICES</a>
+        {% if 'user_id' in session %}
+            <a href="{{ url_for('contact') }}">CONTACT US</a>
+            <a href="{{ url_for('book') }}">BOOK NOW</a>
+            <a href="{{ url_for('logout') }}">LOGOUT</a>
+        {% else %}
+            <a href="{{ url_for('login') }}">LOGIN</a>
+        {% endif %}
+        <a href="{{ url_for('gallery') }}">GALLERY</a>
+    </nav>
+    <section class="home" id="home">
+        <div class="content">
+          <h3>Adventure is worthwhile</h3>
+          <p>Explore amazing destinations with us.</p>
+        </div>
+    </section>
+</body>
+</html>
